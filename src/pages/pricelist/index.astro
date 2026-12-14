@@ -72,6 +72,33 @@
   .price-item span:last-child { 
     font-weight: 600; 
     text-align: right;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .price-item.is-sold-out span:first-child {
+    color: #999;
+    text-decoration: line-through;
+  }
+
+  .price-item .price-strike {
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
+  .sold-out-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    text-decoration: none;
   }
   
   /* Details & Summary (Untuk Detail Produk) */
@@ -164,151 +191,71 @@
 // =========================================================
 const daftarProduk = [
   {
-    nama: "Gemini ai",
+    nama: "Gemini",
     ikon: "/assets/img/gemini.svg",
     harga: [
-      { jenis: "Private (3 Bulan)", nominal: "29k" },
-      { jenis: "Private (1 Tahun)", nominal: "49k" },
-      { jenis: "Gemini Ultra (7 Hari)", nominal: "(Habis) 139k " }
+      { jenis: "Plus (1 Tahun)", nominal: "47k" },
+      { jenis: "Pro (18 Bulan)", nominal: "77k", habis: true }
     ],
-    detail: "Mencakup fitur-fitur unggulan seperti Veo3, Nano Banana Pro, Notebook LLM, dll"
+    detail: "Mencakup fitur unggulan Google AI, Veo, Nano Banana Pro, NotebookLM, dll."
   },
   {
     nama: "ChatGPT",
     ikon: "/assets/img/chatgpt.svg",
     harga: [
-      { jenis: "Private Invite (1 Bulan)", nominal: "29k" },
-      { jenis: "Sharing (30 Hari)", nominal: "45k" },
-      { jenis: "Private (1 Bulan)", nominal: "95k" },
-      { jenis: "ChatGPT Go (1 Tahun)", nominal: "(Habis) 39k " }
+      { jenis: "Go (3 Bulan)", nominal: "99k" },
+      { jenis: "Plus (1 Bulan)", nominal: "120k", habis: true }
     ],
-    detail: "Paket lengkap mulai dari sharing hemat, invite email, hingga private full access."
+    detail: "Akses model OpenAI terbaru dengan performa cepat dan stabil."
   },
   {
-    nama: "Claude Pro",
+    nama: "Claude",
     ikon: "/assets/img/claude.svg",
     harga: [
-      { jenis: "Sharing (1 Bulan)", nominal: "85k" },
-      { jenis: "Private (1 Bulan)", nominal: "245k" }
+      { jenis: "Pro (1 Bulan)", nominal: "", habis: true }
     ],
-    detail: "Akses model Claude Opus/Sonnet. Pilihan sharing atau private account."
-  },
-  {
-    nama: "Perplexity Pro",
-    ikon: "/assets/img/perplexity.svg",
-    harga: [
-      { jenis: "Private (1 Bulan)", nominal: "19k" },
-      { jenis: "Private (1 Tahun)", nominal: "(Habis) 77k " }
-    ],
-    detail: "Search engine AI cerdas. Stok tahunan saat ini sedang kosong."
+    detail: "Akses model Claude Opus/Sonnet untuk coding, riset, dan penulisan."
   },
   {
     nama: "GROK",
     ikon: "/assets/img/grok.svg",
     harga: [
-      { jenis: "Supergrok Private (7 Hari)", nominal: "29k" }
+      { jenis: "Premium (1 Bulan)", nominal: "", habis: true }
     ],
-    detail: "Layanan Supergrok AI Private. Durasi mingguan."
+    detail: "Layanan Grok AI Premium."
+  },
+  {
+    nama: "MUSE AI",
+    ikon: "/assets/img/muse.svg",
+    harga: [
+      { jenis: "Muse 1M Token", nominal: "9k" }
+    ],
+    detail: "Paket token Muse AI 1M siap pakai."
   }
 ];
 
 // =========================================================
-// DATA PRICELIST 2: PREMIUM APPS & VPN
+// DATA PRICELIST 2: PREMIUM APPS
 // =========================================================
 const daftarAplikasi = [
   {
-    nama: "Capcut Pro",
+    nama: "Capcut",
     ikon: "/assets/img/capcut.svg",
     harga: [
-      { jenis: "Private (35 Hari)", nominal: "15k" },
-      { jenis: "Private (6 Bulan)", nominal: "39k" },
-      { jenis: "Private (12 Bulan)", nominal: "99k" }
+      { jenis: "1 Bulan", nominal: "37k" },
+      { jenis: "6 Bulan", nominal: "220k" }
     ],
     detail: "Akses penuh fitur premium editing Capcut."
   },
   {
-    nama: "Canva Pro",
+    nama: "Canva",
     ikon: "/assets/img/canva.svg",
     harga: [
-      { jenis: "1 Bulan", nominal: "3k" },
-      { jenis: "Lifetime", nominal: "19k" }
+      { jenis: "Pro (1 Bulan)", nominal: "3k" },
+      { jenis: "Pro (3 Bulan)", nominal: "5k" },
+      { jenis: "Edu Lifetime", nominal: "5k" }
     ],
     detail: "Akses desain grafis premium Canva."
-  },
-  {
-    nama: "Apple Music",
-    ikon: "/assets/img/applemusic.svg",
-    harga: [
-      { jenis: "1 Bulan", nominal: "15k" }
-    ],
-    detail: "Streaming musik bebas iklan dengan Apple Music."
-  },
-  {
-    nama: "Alight Motion",
-    ikon: "/assets/img/alightmotion.svg",
-    harga: [
-      { jenis: "1 Bulan", nominal: "15k" }
-    ],
-    detail: "Aplikasi editing video animasi premium."
-  },
-  {
-    nama: "Discord Nitro",
-    ikon: "/assets/img/discord.svg",
-    harga: [
-      { jenis: "90 Hari", nominal: "19k" }
-    ],
-    detail: "Tingkatkan pengalaman server dengan Discord Nitro."
-  },
-  {
-    nama: "GSuite",
-    ikon: "/assets/img/gsuite.svg",
-    harga: [
-      { jenis: "1 Bulan", nominal: "10k" }
-    ],
-    detail: "Layanan Google Workspace premium."
-  },
-  {
-    nama: "Google Drive",
-    ikon: "/assets/img/googledrive.svg",
-    harga: [
-      { jenis: "Lifetime (1TB)", nominal: "95k" }
-    ],
-    detail: "Penyimpanan cloud Google Drive kapasitas besar."
-  },
-  {
-    nama: "Microsoft Office 365",
-    ikon: "/assets/img/office365.svg",
-    harga: [
-      { jenis: "1 Bulan", nominal: "15k" }
-    ],
-    detail: "Lisensi premium aplikasi Microsoft Office."
-  },
-  {
-    nama: "YouTube Premium",
-    ikon: "/assets/img/youtube.svg",
-    harga: [
-      { jenis: "1 Bulan", nominal: "15k" }
-    ],
-    detail: "Streaming YouTube dan YouTube Music tanpa iklan."
-  },
-  {
-    nama: "Zoom",
-    ikon: "/assets/img/zoom.svg",
-    harga: [
-      { jenis: "1 Bulan", nominal: "15k" }
-    ],
-    detail: "Akses akun Zoom meeting pro tanpa batas waktu."
-  },
-  {
-    nama: "VPN Premium",
-    ikon: "/assets/img/vpn.svg",
-    harga: [
-      { jenis: "Express (1 Bulan)", nominal: "15k" },
-      { jenis: "HMA (1 Bulan)", nominal: "15k" },
-      { jenis: "Surfshark Code (2 Bulan)", nominal: "19k" },
-      { jenis: "Surfshark Pro (2 Bulan)", nominal: "25k" }
-    ],
-    detail: "Pilihan layanan VPN cepat dan aman."
   }
 ];
 
@@ -320,9 +267,13 @@ const renderProduk = (data, containerId) => {
   let htmlStruktur = '';
 
   data.forEach(produk => {
-    let listHargaHtml = produk.harga.map(h => `
-      <div class="price-item"><span>${h.jenis}</span><span>${h.nominal}</span></div>
-    `).join('');
+    let listHargaHtml = produk.harga.map(h => {
+      if (h.habis) {
+        const hargaCoret = h.nominal ? `<span class="price-strike">${h.nominal}</span>` : '';
+        return `<div class="price-item is-sold-out"><span>${h.jenis}</span><span>${hargaCoret}<span class="sold-out-badge">Habis</span></span></div>`;
+      }
+      return `<div class="price-item"><span>${h.jenis}</span><span>${h.nominal}</span></div>`;
+    }).join('');
 
     htmlStruktur += `
     <div class="product-block">
