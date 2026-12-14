@@ -108,6 +108,19 @@
   summary::before { content: '+'; margin-right: 8px; font-weight: 800; }
   details[open] > summary::before { content: '−'; }
   .details-content { padding: 10px 0 5px 20px; font-size: 0.82rem; color: #444; line-height: 1.6; border-left: 2px solid #eee; margin-top: 8px; }
+  .detail-shopee-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ee4d2d;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(238, 77, 45, 0.35);
+    padding-bottom: 1px;
+  }
+  .detail-shopee-link:hover {
+    border-bottom-color: #ee4d2d;
+  }
 
   /* ========================================================= */
   /* CSS BARU: Khusus untuk Kartu Spoiler "Premium Apps" */
@@ -190,6 +203,16 @@
 // DATA PRICELIST 1: AI TOOLS
 // =========================================================
 const daftarProduk = [
+  {
+    nama: "Labbet App (iOS)",
+    ikon: "/assets/img/labbet.svg",
+    harga: [
+      { jenis: "6 Bulan", nominal: "39k" },
+      { jenis: "10 Bulan", nominal: "49k" }
+    ],
+    detail: "Akses penuh semua preset analog, grain, dan efek kamera film tanpa batas (iOS Only). Sekali bayar & bergaransi.",
+    shopeeUrl: "https://s.shopee.co.id/1gG3IthAYI"
+  },
   {
     nama: "Gemini",
     ikon: "/assets/img/gemini.svg",
@@ -275,6 +298,10 @@ const renderProduk = (data, containerId) => {
       return `<div class="price-item"><span>${h.jenis}</span><span>${h.nominal}</span></div>`;
     }).join('');
 
+    const shopeeHtml = produk.shopeeUrl
+      ? `<div><a href="${produk.shopeeUrl}" target="_blank" rel="noopener" class="detail-shopee-link">Order via Shopee →</a></div>`
+      : '';
+
     htmlStruktur += `
     <div class="product-block">
       <div class="product-header">
@@ -285,7 +312,7 @@ const renderProduk = (data, containerId) => {
       ${listHargaHtml}
       <details>
         <summary>Detail</summary>
-        <div class="details-content">${produk.detail}</div>
+        <div class="details-content">${produk.detail}${shopeeHtml}</div>
       </details>
     </div>`;
   });
